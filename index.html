@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Johnson Cyber Solutions</title>
+  <meta name="description" content="Bilingual cybersecurity consulting focused on aligning Asian tech firms with U.S. compliance standards (NIST 800-171, CMMC, ISO 27001)." />
+  <meta property="og:title" content="Johnson Cyber Solutions" />
+  <meta property="og:description" content="Building cybersecurity alignment between Asia and the U.S." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0f172a" />
+  <style>
+    /* ===== Base / Reset ===== */
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;line-height:1.6;color:var(--fg);background:var(--bg)}
+    img{max-width:100%;display:block}
+    :root{
+      --bg:#0b1020;             /* page background (dark by default) */
+      --fg:#e5e7eb;             /* text color */
+      --muted:#a7b0c0;          /* secondary text */
+      --card:#121a33;           /* card/background accents */
+      --border:#233055;         /* borders */
+      --brand:#7dd3fc;          /* accent */
+      --brand-strong:#38bdf8;   /* strong accent */
+    }
+    @media (prefers-color-scheme: light){
+      :root{--bg:#fbfbfe;--fg:#0b1020;--muted:#475569;--card:#ffffff;--border:#e5e7eb;--brand:#0284c7;--brand-strong:#0369a1}
+      .hero{background:radial-gradient(1200px 600px at 20% -10%,#e0f2fe 0%,transparent 40%),
+             radial-gradient(800px 400px at 100% 0%,#e9d5ff 0%,transparent 35%),
+             linear-gradient(180deg,#f8fafc,transparent)}
+    }
+
+    /* ===== Layout ===== */
+    .container{max-width:1050px;margin:0 auto;padding:0 20px}
+    header{position:sticky;top:0;z-index:50;background:rgba(11,16,32,.7);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+    @media (prefers-color-scheme: light){header{background:rgba(255,255,255,.7)}}
+    .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;color:var(--fg)}
+    .logo{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-strong));display:grid;place-items:center;color:#0b1020;font-weight:700}
+    .brand span{font-weight:700;letter-spacing:.3px}
+
+    .menu-btn{appearance:none;border:1px solid var(--border);background:transparent;color:var(--fg);padding:.4rem .6rem;border-radius:10px}
+    .menu{display:none}
+    .menu a{color:var(--fg);text-decoration:none;margin-left:1rem}
+    @media (min-width: 820px){
+      .menu{display:flex}
+      .menu-btn{display:none}
+    }
+
+    .hero{padding:72px 0 40px;background:
+      radial-gradient(900px 450px at 10% -10%,rgba(56,189,248,.15),transparent 40%),
+      radial-gradient(800px 400px at 100% 0%,rgba(124,58,237,.12),transparent 35%)}
+    .hero h1{font-size:clamp(28px,6vw,44px);line-height:1.15;margin:0 0 12px}
+    .hero p{max-width:800px;margin:0 0 18px;color:var(--muted)}
+    .badges{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+    .badge{border:1px solid var(--border);padding:.35rem .6rem;border-radius:999px;font-size:.85rem;color:var(--muted);background:rgba(255,255,255,.02)}
+
+    .cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:18px}
+    .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1rem;font-weight:600;border-radius:12px;text-decoration:none}
+    .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-strong));color:#071018;border:none}
+    .btn.secondary{border:1px solid var(--border);color:var(--fg)}
+
+    section{padding:36px 0}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px}
+    .grid{display:grid;gap:16px}
+    @media (min-width:880px){.grid{grid-template-columns:1.2fr 1fr}}
+
+    h2{font-size:clamp(20px,3.2vw,28px);margin:0 0 12px}
+    ul{margin:0;padding-left:1.1rem}
+    li{margin:.4rem 0}
+
+    .muted{color:var(--muted)}
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+
+    footer{padding:30px 0;border-top:1px solid var(--border);color:var(--muted)}
+    .foot-flex{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
+    .langline{font-size:.95rem;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Johnson Cyber Solutions home">
+        <div class="logo" aria-hidden="true">J</div>
+        <span>Johnson Cyber Solutions</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navMenu">Menu</button>
+      <nav class="menu" id="navMenu">
+        <a href="#mission">Mission</a>
+        <a href="#focus">Focus</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <h1>Cybersecurity alignment between <span class="mono">Asia</span> and the <span class="mono">U.S.</span></h1>
+        <p class="muted">Simple, bilingual security consulting focused on practical compliance for exporters and tech firms. Clear guidance on <strong>NIST 800‑171</strong>, <strong>CMMC</strong>, and <strong>ISO 27001</strong>.</p>
+        <div class="badges" aria-label="Capabilities">
+          <span class="badge">Compliance Gap Assessments</span>
+          <span class="badge">Policy & Documentation</span>
+          <span class="badge">Vendor / Supply‑Chain Security</span>
+          <span class="badge">English ↔ 中文</span>
+        </div>
+        <div class="cta">
+          <!-- TODO: replace email with your real address or contact form link -->
+          <a class="btn primary" href="mailto:hello@johnsoncybersolutions.com?subject=Intro%20Call%20Inquiry">Email Owen</a>
+          <a class="btn secondary" href="#mission">Learn more</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="mission">
+      <div class="container grid">
+        <div class="card">
+          <h2>Mission</h2>
+          <p class="muted">Help Asian manufacturers and technology companies understand and meet U.S. cybersecurity expectations to enable smoother cross‑border work. Keep it practical, documented, and culturally clear.</p>
+          <p class="muted"><em>March 2026 move:</em> Relocating to Taiwan to study Mandarin full‑time, work toward professional fluency, and build local relationships within the tech and manufacturing ecosystem.</p>
+        </div>
+        <div class="card">
+          <h2>Approach</h2>
+          <ul>
+            <li>Start with a right‑sized <strong>gap assessment</strong> mapped to NIST/CMMC/ISO.</li>
+            <li>Produce plain‑language <strong>policies</strong> and required evidence.</li>
+            <li>Address practical controls first: identity/MFA, endpoint baseline, logging.</li>
+            <li>Align expectations across languages; avoid buzzwords and vendor bloat.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="focus">
+      <div class="container card">
+        <h2>Focus Areas</h2>
+        <ul>
+          <li>U.S. compliance standards: <strong>NIST 800‑171</strong>, <strong>CMMC</strong>, <strong>ISO 27001</strong></li>
+          <li>Policy development, procedures, and documentation</li>
+          <li>Supplier questionnaires and vendor risk reviews</li>
+          <li>Endpoint hardening, MFA rollout, and basic logging plans</li>
+          <li>Bilingual technical communication (English ↔ 中文)</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container card">
+        <h2>Contact</h2>
+        <p class="muted">For intros or collaboration:</p>
+        <p>
+          <a class="btn secondary" href="mailto:hello@johnsoncybersolutions.com">hello@johnsoncybersolutions.com</a>
+          <span class="muted" style="margin-left:.5rem">(replace with your preferred email)</span>
+        </p>
+        <p class="muted">LinkedIn: <a href="#" aria-label="LinkedIn profile link">Add your profile URL</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-flex">
+      <div>&copy; <span id="year"></span> Johnson Cyber Solutions</div>
+      <div class="langline">Building security alignment — <span class="mono">EN</span> ↔ <span class="mono">中文</span></div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle (no frameworks)
+    const menuBtn = document.getElementById('menuBtn');
+    const navMenu = document.getElementById('navMenu');
+    menuBtn?.addEventListener('click', () => {
+      const open = navMenu.style.display === 'flex';
+      navMenu.style.display = open ? 'none' : 'flex';
+      menuBtn.setAttribute('aria-expanded', String(!open));
+    });
+
+    // Close menu on link click (mobile)
+    navMenu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      if (getComputedStyle(document.querySelector('.menu-btn')).display !== 'none') {
+        navMenu.style.display = 'none';
+        menuBtn.setAttribute('aria-expanded','false');
+      }
+    }));
+
+    // Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth anchor scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', e => {
+        const id = link.getAttribute('href');
+        if (id && id.length > 1) {
+          e.preventDefault();
+          document.querySelector(id)?.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+    });
+  </script>
+</body>
+</html>
